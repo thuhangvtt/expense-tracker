@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /currencies/{currencyId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll(['name', 'email'])
+                    && request.resource.data.name is string
+                    && request.resource.data.email is string;
+
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && (!request.resource.data.keys().hasAny(['email'])
+                        || request.resource.data.email == resource.data.email);
+    }
+
+    match /transactions/{transactionId} {
+      allow read:   if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.keys().hasAll([
+                         'id', 'userId', 'amount', 'currencyCode',
+                         'type', 'category', 'date'
+                       ])
+                    && request.resource.data.amount is number
+                    && request.resource.data.amount > 0
+                    && request.resource.data.type in ['expense', 'income', 'transfer'];
+
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == resource.data.userId;
+
+      allow delete: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+    }
+
+    match /spending_jars/{jarId} {
+      allow read:   if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.keys().hasAll([
+                         'id', 'userId', 'name', 'limitAmount',
+                         'durationDays', 'startDate', 'currencyCode'
+                       ])
+                    && request.resource.data.name is string
+                    && request.resource.data.limitAmount is number
+                    && request.resource.data.limitAmount > 0
+                    && request.resource.data.durationDays is int
+                    && request.resource.data.durationDays > 0;
+
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == resource.data.userId;
+
+      allow delete: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+    }
+
+  }
+}

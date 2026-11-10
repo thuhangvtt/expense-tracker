@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "expensetracker-cbd89",
+          "appId": "1:626315239777:android:060a4dc3bafdc8d74d2520",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "expensetracker-cbd89",
+          "configurations": {
+            "android": "1:626315239777:android:060a4dc3bafdc8d74d2520",
+            "ios": "1:626315239777:ios:94de60382c928cf24d2520",
+            "macos": "1:626315239777:ios:94de60382c928cf24d2520",
+            "web": "1:626315239777:web:0e5f50599263c36a4d2520",
+            "windows": "1:626315239777:web:be7990edf692b4664d2520"
+          }
+        }
+      }
+    }
+  }
+}
