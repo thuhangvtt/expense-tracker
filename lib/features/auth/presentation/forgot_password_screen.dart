@@ -124,7 +124,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 isLoading: authController.isLoading.value,
                 backgroundColor: AppColor.primaryDark,
               )),
-          const Spacer(),
+          const SizedBox(height: 24),
           Center(
             child: TextButton(
               onPressed: () => Get.back(),

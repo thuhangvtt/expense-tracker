@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../domain/currency_controller.dart';
 import '../../../core/models/currency.dart';
+import '../../../widgets/currency_flag.dart';
 import '../../../widgets/app_color.dart';
 
 import '../data/repository/currency_repository_impl.dart';
@@ -117,18 +118,11 @@ class _CurrencySelectionScreenState extends State<CurrencySelectionScreen> {
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: Image.network(
-                                selected.flagUrl,
+                              child: CurrencyFlag(
+                                currency: selected,
                                 width: 48,
                                 height: 36,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) => Container(
-                                  width: 48,
-                                  height: 36,
-                                  color: colors.elevated,
-                                  child: Icon(Icons.flag_outlined,
-                                      color: colors.textHint),
-                                ),
+                                placeholderColor: colors.textHint,
                               ),
                             ),
                             const SizedBox(width: 16),
@@ -311,18 +305,11 @@ class _CurrencySelectionScreenState extends State<CurrencySelectionScreen> {
                             children: [
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(6),
-                                child: Image.network(
-                                  item.flagUrl,
+                                child: CurrencyFlag(
+                                  currency: item,
                                   width: 44,
                                   height: 32,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) => Container(
-                                    width: 44,
-                                    height: 32,
-                                    color: colors.elevated,
-                                    child: Icon(Icons.flag_outlined,
-                                        color: colors.textHint),
-                                  ),
+                                  placeholderColor: colors.textHint,
                                 ),
                               ),
                               const SizedBox(width: 16),

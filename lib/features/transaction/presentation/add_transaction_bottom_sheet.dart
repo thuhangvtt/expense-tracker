@@ -2,6 +2,7 @@ import 'package:expense_tracker/features/jar/domain/jar_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import '../../../widgets/currency_flag.dart';
 import '../../../widgets/app_color.dart';
 import '../../../widgets/app_theme.dart';
 import '../../../widgets/app_typography.dart';
@@ -847,21 +848,11 @@ class AddTransactionBottomSheet extends StatelessWidget {
                           horizontal: 8, vertical: 4),
                       leading: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.network(
-                          item.flagUrl,
+                        child: CurrencyFlag(
+                          currency: item,
                           width: 42,
                           height: 30,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                            width: 42,
-                            height: 30,
-                            color: colors.elevated,
-                            child: Icon(
-                              Icons.flag_outlined,
-                              color: colors.iconSecondary,
-                            ),
-                          ),
+                          placeholderColor: colors.iconSecondary,
                         ),
                       ),
                       title: Text(
